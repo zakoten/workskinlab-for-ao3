@@ -1,0 +1,7 @@
+node_modules/
+dist/
+vendor/
+test-results/
+.playwright-cli/
+*.log
+test/ruby-oracle/Gemfile.lock

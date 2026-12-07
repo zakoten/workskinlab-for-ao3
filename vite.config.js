@@ -1,0 +1,13 @@
+// Vite is only here to bundle CodeMirror and parse5 into static files.
+import { defineConfig } from "vite";
+
+const repository = process.env.GITHUB_REPOSITORY
+  ? `https://github.com/${process.env.GITHUB_REPOSITORY}`
+  : "https://github.com/OWNER/workskin-lab";
+
+export default defineConfig({
+  // Relative URLs, so the site works under any GitHub Pages path.
+  base: "./",
+  define: { __REPOSITORY__: JSON.stringify(repository) },
+  build: { target: "es2022", chunkSizeWarningLimit: 1200 },
+});
