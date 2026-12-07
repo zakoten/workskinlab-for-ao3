@@ -6,25 +6,27 @@ import mistakes from "../presets/mistakes.css?raw";
 
 const today = () => new Date().toLocaleDateString("en-CA");
 
+// Only what AO3 requires before posting a work is filled in (and the byline it
+// always shows); everything else starts empty.
 export const defaultMeta = () => ({
-  title: "The Lighthouse Ledger (Sample Work)",
+  title: "Sample Work",
   authors: "sample_writer",
   recipient: "",
   rating: "General Audiences",
   warnings: "No Archive Warnings Apply",
-  category: "Gen",
+  category: "",
   fandoms: "Original Work",
   relationships: "",
-  characters: "Mara Quill, The Keeper",
-  tags: "Sample Text, Fluff, Lighthouses",
+  characters: "",
+  tags: "",
   language: "English",
   published: today(),
-  summary: "<p>Sample text. A keeper writes down every ship that passes, until one writes back.</p>",
-  notes: "<p>These are sample beginning notes.</p>",
-  endnotes: "<p>These are sample end notes. Thank you for reading!</p>",
+  summary: "",
+  notes: "",
+  endnotes: "",
   multiChapter: false,
   chapterNumber: 1,
-  chapterTitle: "First Light",
+  chapterTitle: "",
   chapterSummary: "",
   chapterNotes: "",
   chapterEndnotes: "",

@@ -14,7 +14,7 @@ export const FIELD_LABELS = {
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-export function renderResults({ skin, sanitized, root, verdict, goTo }) {
+export function renderResults({ skin, sanitized, missing, root, verdict, goTo }) {
   const warned = warnings(skin);
   const ok = skin.errors.length === 0;
 
@@ -40,7 +40,12 @@ export function renderResults({ skin, sanitized, root, verdict, goTo }) {
       h("h4", {}, `${plural(warned.length, "warning")}: AO3 accepts this, but check it`),
       h("ul", {}, warned.slice(0, 200).map(({ line, text }) => h("li", {}, lineLink(line), ". ", rich(text)))));
 
-  verdict.replaceChildren(verdictBox, ...(warningBox ? [warningBox] : []));
+  // About the work, not the skin, so it has its own box.
+  const missingBox = missing.length > 0 &&
+    h("div", { class: "caution" },
+      h("ul", {}, missing.map((name) => h("li", {}, `AO3 needs a ${name} before it will post the work.`))));
+
+  verdict.replaceChildren(...[verdictBox, warningBox, missingBox].filter(Boolean));
 
   const fields = Object.entries(sanitized).filter(([, result]) => result.report.length || result.tooLong || result.failed);
   const changes = fields.map(([name, result]) => [

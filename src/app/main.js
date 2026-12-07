@@ -3,7 +3,7 @@ import "../styles/app.css";
 import reversiCss from "../vendor-css/reversi.css?raw";
 import { countWords, sanitizeField, validateWorkSkin } from "../lib/html-cleaner.js";
 import { data } from "../lib/ruby.js";
-import { createDetails, HTML_FIELDS } from "./details.js";
+import { createDetails, HTML_FIELDS, REQUIRED } from "./details.js";
 import { createEditor } from "./editors.js";
 import { renderGuide } from "./guide.js";
 import { PRESETS } from "./presets.js";
@@ -65,7 +65,8 @@ function run() {
   counter("count-css", skin.length);
   counter("count-content", sanitized.content.length);
 
-  const warned = renderResults({ skin, sanitized, root: $("results"), verdict: $("verdict"), goTo });
+  const missing = Object.keys(REQUIRED).filter((key) => !state.meta[key].trim()).map((key) => REQUIRED[key]);
+  const warned = renderResults({ skin, sanitized, missing, root: $("results"), verdict: $("verdict"), goTo });
   editors.css.mark([
     ...skin.errors.map((e) => ({ line: e.line, message: e.message, severity: "error" })),
     ...warned.map((w) => ({ line: w.line, message: w.text.replaceAll("`", ""), severity: "warning" })),

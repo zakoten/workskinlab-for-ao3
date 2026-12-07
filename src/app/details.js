@@ -14,6 +14,9 @@ export const HTML_FIELDS = {
 
 const RATINGS = ["Not Rated", "General Audiences", "Teen And Up Audiences", "Mature", "Explicit"];
 
+/** Fields AO3 will not post a work without (app/models/work.rb), as it names them. */
+export const REQUIRED = { title: "Title", rating: "Rating", warnings: "Archive Warning", fandoms: "Fandom", language: "Language" };
+
 const GROUPS = [
   ["The work", [
     ["title", "Work title"],
@@ -54,6 +57,8 @@ export function createDetails({ root, onChange }) {
   const inputs = new Map();
   const counters = new Map();
 
+  root.append(h("p", { class: "required notice" }, "* Required information"));
+
   for (const [heading, fields] of GROUPS) {
     // AO3's form layout: a definition list of label and input pairs.
     const set = h("dl", {});
@@ -70,7 +75,12 @@ export function createDetails({ root, onChange }) {
       inputs.set(key, input);
       const counter = type === "html" ? h("p", { class: "character_counter" }) : null;
       if (counter) counters.set(key, counter);
-      set.append(h("dt", {}, h("label", { for: id }, label)), h("dd", {}, input, counter));
+      const required = key in REQUIRED ? "required" : undefined;
+      if (required) input.setAttribute("aria-required", "true");
+      set.append(
+        h("dt", { class: required }, h("label", { for: id }, label, required && "*")),
+        h("dd", { class: required }, input, counter),
+      );
     }
     root.append(h("h4", { class: "heading" }, heading), set);
   }
