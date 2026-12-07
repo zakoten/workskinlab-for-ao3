@@ -1,0 +1,11 @@
+{
+  "lib/css_cleaner.rb": "c4407f2b68ed953cd4ecae268b01c816bc64857a296c6a5af09bb98d9c9e3e40",
+  "app/models/work_skin.rb": "6bf30ce84b5d407b382cb6b6f1c7e55b9f33603e0838eb80626a36a3d3b22c46",
+  "lib/html_cleaner.rb": "9da4a49a0faf0bbb1902760ed79238a43d409fcbbc149374e15386cf9ef3d9fe",
+  "lib/paragraph_maker.rb": "69e9870e7431d58c1fcf629244d27ee6179d68ae33b22fbc51c66c5902323a87",
+  "lib/word_counter.rb": "758038d317ac6686fa074b8fba876f17530a684f6078a9e70e22d5ac70b2a1fa",
+  "config/initializers/gem-plugin_config/sanitizer_config.rb": "80c6288a77f4b69b60b7c5f261e0d8bfeb3246b59a5ab1a7b40e92e4c791df2b",
+  "lib/otw_sanitize/user_class_sanitizer.rb": "c3cf225da93232b0b04e0199516e3b4ef82180bd584e12c2eeca59bb926d1c0e",
+  "lib/otw_sanitize/media_sanitizer.rb": "9d16ad749e5073b6af5ae89fdf7807774da997eb6b76e1963817ab8236a16424",
+  "lib/otw_sanitize/embed_sanitizer.rb": "f747e00d36c1910e22667925c4d131e3afc14df9926ded0de243c9db3e1cc193"
+}
