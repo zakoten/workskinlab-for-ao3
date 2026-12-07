@@ -1,4 +1,6 @@
+import "../vendor-css/site.css";
 import "../styles/app.css";
+import reversiCss from "../vendor-css/reversi.css?raw";
 import { countWords, sanitizeField, validateWorkSkin } from "../lib/html-cleaner.js";
 import { data } from "../lib/ruby.js";
 import { createDetails, HTML_FIELDS } from "./details.js";
@@ -13,6 +15,13 @@ import { exportProject, fromPreset, importProject, load, save } from "./state.js
 const REPOSITORY = __REPOSITORY__;
 
 const $ = (id) => document.getElementById(id);
+
+// A dark system theme gets AO3's own dark site skin.
+const dark = document.createElement("style");
+dark.media = "screen and (prefers-color-scheme: dark)";
+dark.textContent = reversiCss;
+document.head.append(dark);
+
 let state = load();
 
 const preview = createPreview({ frame: $("frame"), stage: $("stage"), readout: $("readout") });
@@ -50,8 +59,8 @@ function run() {
   }
 
   const counter = (id, length) => {
-    $(id).textContent = `${length.toLocaleString("en-US")} / ${data.limits.content.toLocaleString("en-US")}`;
-    $(id).classList.toggle("is-over", length > data.limits.content);
+    $(id).textContent = `${(data.limits.content - length).toLocaleString("en-US")} characters left`;
+    $(id).classList.toggle("error", length > data.limits.content);
   };
   counter("count-css", skin.length);
   counter("count-content", sanitized.content.length);
@@ -84,7 +93,7 @@ function plain(value) {
 }
 
 function goTo(line) {
-  setView({ mode: state.view.mode === "preview" ? "side" : state.view.mode, editor: "css", editorsOpen: true });
+  setView({ mode: state.view.mode === "preview" ? "side" : state.view.mode, editorsOpen: true });
   editors.css.goTo(line);
 }
 
@@ -96,12 +105,10 @@ function setView(changes) {
   document.body.dataset.mode = view.mode;
   document.body.dataset.editors = view.editorsOpen ? "open" : "closed";
   $("workspace").style.setProperty("--split", `${view.split}%`);
-  for (const button of document.querySelectorAll("[data-view]")) button.setAttribute("aria-pressed", String(button.dataset.view === view.mode));
-  for (const tab of document.querySelectorAll("[role=tab]")) {
-    const selected = tab.dataset.editor === view.editor;
-    tab.setAttribute("aria-selected", String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    $(tab.getAttribute("aria-controls")).hidden = !selected;
+  for (const button of document.querySelectorAll("[data-view]")) {
+    const selected = button.dataset.view === view.mode;
+    button.setAttribute("aria-pressed", String(selected));
+    button.classList.toggle("current", selected);
   }
   $("width").value = view.width;
   $("custom-width").value = view.customWidth;
@@ -120,16 +127,6 @@ const viewChange = (changes) => {
 };
 
 for (const button of document.querySelectorAll("[data-view]")) button.addEventListener("click", () => viewChange({ mode: button.dataset.view }));
-const tabs = [...document.querySelectorAll("[role=tab]")];
-for (const tab of tabs) {
-  tab.addEventListener("click", () => viewChange({ editor: tab.dataset.editor }));
-  tab.addEventListener("keydown", (event) => {
-    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-    const next = tabs[(tabs.indexOf(tab) + 1) % tabs.length];
-    viewChange({ editor: next.dataset.editor });
-    next.focus();
-  });
-}
 $("width").addEventListener("change", (e) => viewChange({ width: e.target.value }));
 $("custom-width").addEventListener("change", (e) => viewChange({ customWidth: Number(e.target.value) || 600 }));
 $("hide-skin").addEventListener("change", (e) => viewChange({ hideSkin: e.target.checked }));

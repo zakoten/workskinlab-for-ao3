@@ -11,7 +11,6 @@ const defaultView = () => ({
   siteSkin: "default",
   remote: false,
   split: 50,
-  editor: "css",
   editorsOpen: true,
 });
 

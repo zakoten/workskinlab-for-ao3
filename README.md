@@ -11,6 +11,9 @@ General CSS playgrounds accept anything. AO3 rejects a whole work skin for a
 single line it does not like, and quietly changes other things. Workskin Lab
 applies AO3's own rules, so you find out first.
 
+The page is laid out like AO3's own skin form, using AO3's open source
+stylesheets, so it feels familiar. It has no AO3 logo or site header.
+
 ## What it does
 
 - Checks your CSS with the rules AO3 uses on save, with the same error messages,

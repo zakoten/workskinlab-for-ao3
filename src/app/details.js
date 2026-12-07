@@ -54,8 +54,9 @@ export function createDetails({ root, onChange }) {
   const inputs = new Map();
   const counters = new Map();
 
-  for (const [legend, fields] of GROUPS) {
-    const set = h("fieldset", {}, h("legend", {}, legend));
+  for (const [heading, fields] of GROUPS) {
+    // AO3's form layout: a definition list of label and input pairs.
+    const set = h("dl", {});
     for (const [key, label, type = "text", options] of fields) {
       const id = `meta-${key}`;
       let input;
@@ -67,15 +68,11 @@ export function createDetails({ root, onChange }) {
         onChange(key, value);
       });
       inputs.set(key, input);
-      const counter = type === "html" ? h("span", { class: "counter" }) : null;
+      const counter = type === "html" ? h("p", { class: "character_counter" }) : null;
       if (counter) counters.set(key, counter);
-      set.append(
-        type === "checkbox"
-          ? h("label", { class: "check" }, input, label)
-          : h("div", { class: "field" }, h("label", { for: id }, label), input, counter),
-      );
+      set.append(h("dt", {}, h("label", { for: id }, label)), h("dd", {}, input, counter));
     }
-    root.append(set);
+    root.append(h("h4", { class: "heading" }, heading), set);
   }
 
   return {
@@ -87,8 +84,8 @@ export function createDetails({ root, onChange }) {
     },
     count(key, length, limit) {
       const counter = counters.get(key);
-      counter.textContent = `${length.toLocaleString("en-US")} / ${limit.toLocaleString("en-US")}`;
-      counter.classList.toggle("is-over", length > limit);
+      counter.textContent = `${(limit - length).toLocaleString("en-US")} characters left`;
+      counter.classList.toggle("error", length > limit);
     },
   };
 }

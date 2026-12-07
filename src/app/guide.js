@@ -86,13 +86,13 @@ export function renderGuide(root, repository) {
     ]],
     ["allowed", "Allowed properties and values", [
       propertySearch(),
-      h("h4", {}, "The “contains a word” rule"),
+      h("h4", { class: "heading" }, "The “contains a word” rule"),
       h("p", {}, rich(`A property is accepted if its name contains any of these ${css.shorthandProperties.length} words, anywhere: `), code(css.shorthandProperties), "."),
       h("p", {}, rich("So `grid-template-columns` and `column-gap` pass (they contain “column”), as do `text-shadow` and `border-radius`. `gap` and `grid-area` contain none of them and fail.")),
-      h("h4", {}, `Listed properties (${css.properties.length})`),
+      h("h4", { class: "heading" }, `Listed properties (${css.properties.length})`),
       h("p", { class: "code-list" }, code(css.properties)),
       h("p", {}, "Vendor-prefixed versions (", code(["-moz-", "-ms-", "-o-", "-webkit-"]), ") of listed properties are accepted too."),
-      h("h4", {}, "Values"),
+      h("h4", { class: "heading" }, "Values"),
       items([
         "Words, hex colours, `rgb()`, `rgba()`, `hsl()`, `hsla()`, and numbers with `px`, `em`, `ex`, `%`, `pt`, `pc`, `cm`, `mm`, `in`, `deg`, `s`. Other units such as `fr` pass because the number and the letters are read separately.",
         "`scale()`, `translate()`, `skew()`, `rotate()`, `matrix()`, `rect()`, filter functions, `drop-shadow()` and gradients.",
@@ -103,9 +103,9 @@ export function renderGuide(root, repository) {
       ]),
     ]],
     ["html", "HTML allowed in works", [
-      h("h4", {}, "Tags"),
+      h("h4", { class: "heading" }, "Tags"),
       h("p", { class: "code-list" }, code([...html.elements, "audio", "video", "source", "track"])),
-      h("h4", {}, "Attributes"),
+      h("h4", { class: "heading" }, "Attributes"),
       h("p", {}, "On any tag: ", code(html.attributes.all), rich(". `class` works in chapter text, notes and end notes, but not in summaries.")),
       items(Object.entries(html.attributes).filter(([tag]) => tag !== "all").map(([tag, list]) => `\`${tag}\`: ${list.map((a) => `\`${a}\``).join(", ")}`)),
       items([
@@ -116,7 +116,7 @@ export function renderGuide(root, repository) {
         "A single line break becomes `<br>`, a blank line starts a new paragraph.",
       ]),
     ]],
-    ["practices", "Good practices", [items(PRACTICES), h("h4", {}, "Applying a work skin on AO3"), items(APPLY, "ol")]],
+    ["practices", "Good practices", [items(PRACTICES), h("h4", { class: "heading" }, "Applying a work skin on AO3"), items(APPLY, "ol")]],
     ["differences", "Known differences and reporting a mismatch", [
       items([
         "AO3 stops checking a very complicated value after one second and rejects it. This tool has no time limit, so a pathological value could pass here and fail there.",
@@ -134,6 +134,6 @@ export function renderGuide(root, repository) {
       h("ol", { class: "toc" }, sections.map(([id, title]) =>
         h("li", {}, h("a", { href: `#guide-${id}`, onclick: () => (document.getElementById(`guide-${id}`).open = true) }, title))))),
     ...sections.map(([id, title, content], index) =>
-      h("details", { id: `guide-${id}`, open: index === 0 }, h("summary", {}, h("h3", {}, title)), ...content)),
+      h("details", { id: `guide-${id}`, open: index === 0 }, h("summary", {}, h("h3", { class: "heading" }, title)), ...content)),
   );
 }

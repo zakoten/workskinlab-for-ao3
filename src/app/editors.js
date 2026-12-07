@@ -15,7 +15,7 @@ const highlight = HighlightStyle.define([
   { tag: [tags.string, tags.attributeValue], color: "var(--code-string)" },
   { tag: [tags.number, tags.unit, tags.color, tags.atom], color: "var(--code-number)" },
   { tag: [tags.className, tags.labelName], color: "var(--code-class)" },
-  { tag: tags.comment, color: "var(--muted)", fontStyle: "italic" },
+  { tag: tags.comment, color: "var(--code-comment)", fontStyle: "italic" },
 ]);
 
 export function createEditor({ parent, language, label, value, onChange }) {
