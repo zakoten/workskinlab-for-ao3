@@ -1,0 +1,30 @@
+name: Validator mismatch with AO3
+description: The tool and AO3 disagree about a skin or its HTML.
+title: "Mismatch: "
+labels: [mismatch]
+body:
+  - type: textarea
+    id: css
+    attributes:
+      label: CSS (or HTML) that shows the difference
+      description: The smallest piece that still shows it. Remove any private text.
+      render: css
+    validations:
+      required: true
+  - type: textarea
+    id: ao3
+    attributes:
+      label: What AO3 did
+      description: Copy AO3's error message exactly, or describe what it saved.
+    validations:
+      required: true
+  - type: textarea
+    id: tool
+    attributes:
+      label: What this tool said
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: When you tried it on AO3

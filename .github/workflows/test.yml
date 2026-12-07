@@ -1,0 +1,53 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: test/ruby-oracle
+
+      - name: Check out otwarchive at the pinned commit
+        run: |
+          commit=$(node -p "require('./src/data/ao3-data.json').source.commit")
+          git init -q vendor/otwarchive
+          git -C vendor/otwarchive fetch -q --depth 1 https://github.com/otwcode/otwarchive "$commit"
+          git -C vendor/otwarchive checkout -q FETCH_HEAD
+
+      - run: npm ci
+
+      - name: Extracted data matches the pinned commit
+        run: |
+          npm run extract
+          git diff --exit-code -- src
+
+      - name: Run the real Ruby code over the corpus
+        run: |
+          node test/corpus/build.mjs
+          git diff --exit-code -- test/corpus
+          cd test/ruby-oracle
+          bundle exec ruby oracle.rb ../../vendor/otwarchive
+
+      - name: Compare the JavaScript port
+        run: npm test
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oracle-snapshots
+          path: test/snapshots
