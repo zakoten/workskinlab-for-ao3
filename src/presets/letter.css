@@ -1,0 +1,36 @@
+/* A letter on paper */
+.letter {
+  max-width: 32em;
+  margin: 2em auto;
+  padding: 8% 9%;
+  background-color: #fbf6e9;
+  background-image: linear-gradient(to bottom, #fffdf5, #f5ecd6);
+  color: #2e261b;
+  border: 1px solid #d9cba8;
+  box-shadow: 0 0.4em 1.2em rgba(0, 0, 0, 0.2);
+  font-family: Palatino, Georgia, serif;
+  line-height: 1.7;
+}
+
+.letter .letter-date {
+  text-align: right;
+  font-style: italic;
+}
+
+.letter .signature {
+  margin-top: 2em;
+  text-align: right;
+  font-family: 'Segoe Script', 'Bradley Hand', cursive;
+  font-size: 1.3em;
+}
+
+.letter .postscript {
+  border-top: 1px dashed #b7a67d;
+  padding-top: 0.8em;
+  font-size: 0.9em;
+}
+
+.letter .struck {
+  text-decoration: line-through;
+  opacity: 0.65;
+}

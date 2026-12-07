@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test an AO3 work skin before you save it: the same CSS rules, HTML cleaning and page layout. Unofficial community tool.">
+  <meta name="color-scheme" content="light dark">
+  <title>Workskin Lab — test AO3 work skins</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23125c63'/%3E%3Cpath d='M12 6h8M14 6v8l-7 11a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-7-11V6' fill='none' stroke='%23fdf6e9' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body data-mode="side" data-editors="open">
+  <a class="skip" href="#main">Skip to the editor</a>
+
+  <header class="top">
+    <div class="brand">
+      <h1>Workskin Lab</h1>
+      <p>Test a work skin before AO3 does.</p>
+    </div>
+    <div class="project">
+      <label class="visually-hidden" for="preset">Load an example</label>
+      <select id="preset"><option value="">Load an example…</option></select>
+      <button type="button" class="button" id="export">Export</button>
+      <button type="button" class="button" id="import">Import</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="status">
+      <a id="verdict" class="verdict" href="#results" aria-live="polite"></a>
+      <div class="views" role="group" aria-label="Layout">
+        <button type="button" class="button" data-view="side">Side by side</button>
+        <button type="button" class="button" data-view="wide">Wide preview</button>
+        <button type="button" class="button" data-view="preview">Preview only</button>
+      </div>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <section class="editors" aria-label="Editors">
+        <div class="tabs">
+          <div role="tablist" aria-label="Editor">
+            <button type="button" role="tab" id="tab-css" aria-controls="panel-css" data-editor="css">CSS</button>
+            <button type="button" role="tab" id="tab-content" aria-controls="panel-content" data-editor="content">Chapter text</button>
+          </div>
+          <button type="button" class="button quiet" id="toggle-editors">Hide editors</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-css" aria-labelledby="tab-css">
+          <div class="editor" id="editor-css"></div>
+          <p class="counter">Characters: <span id="count-css"></span></p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-content" aria-labelledby="tab-content">
+          <div class="editor" id="editor-content"></div>
+          <p class="counter">Characters after cleaning: <span id="count-content"></span></p>
+        </div>
+        <details class="work-details">
+          <summary>Work details: title, tags, summary, notes, chapter</summary>
+          <form id="details-form" onsubmit="return false"></form>
+        </details>
+      </section>
+
+      <div class="divider" id="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize editors and preview" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50"></div>
+
+      <section class="preview" aria-label="Preview">
+        <div class="preview-bar">
+          <label>Width
+            <select id="width">
+              <option value="fit">Fit</option>
+              <option value="desktop">Desktop (1280)</option>
+              <option value="tablet">Tablet (768)</option>
+              <option value="phone">Phone (390)</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <label id="custom-width-field" hidden>Pixels <input type="number" id="custom-width" min="240" max="2560" step="10"></label>
+          <output id="readout"></output>
+          <label>Site skin
+            <select id="site-skin">
+              <option value="default">Default</option>
+              <option value="reversi">Reversi (dark)</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="hide-skin"> Hide Creator's Style</label>
+          <label class="check" title="Images and embeds in your work are fetched from their own sites"><input type="checkbox" id="remote"> Load remote files</label>
+        </div>
+        <div class="stage" id="stage">
+          <iframe id="frame" title="Preview of the work page" sandbox="allow-same-origin"></iframe>
+        </div>
+      </section>
+    </div>
+
+    <p class="save-state" id="save-state" role="status"></p>
+    <div class="results" id="results"></div>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Writing work skins for AO3</h2>
+      <div id="guide-body"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Unofficial community tool.</strong> Not affiliated with, or endorsed by, the Archive of Our Own or the Organization for Transformative Works.</p>
+    <p>Your text never leaves your device. No tracking.</p>
+    <p>Rules from otwarchive commit <a id="commit"></a> (<span id="commit-date"></span>). Validator and preview styles derived from <a href="https://github.com/otwcode/otwarchive">otwarchive</a>. Free software, GPL-2.0-or-later: <a id="repository">source code</a>.</p>
+  </footer>
+
+  <script type="module" src="./src/app/main.js"></script>
+</body>
+</html>

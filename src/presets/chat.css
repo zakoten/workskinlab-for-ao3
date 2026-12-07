@@ -1,0 +1,46 @@
+/* Text message thread */
+.chat {
+  max-width: 24em;
+  margin: 1.5em auto;
+  padding: 1em;
+  border: 1px solid #c9ced8;
+  border-radius: 1.2em;
+  background-color: #f4f5f8;
+  color: #14161c;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.95em;
+}
+
+.chat .chat-name {
+  margin: 0 0 1em;
+  text-align: center;
+  font-weight: bold;
+}
+
+.chat .msg {
+  max-width: 80%;
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+  padding: 0.5em 0.9em;
+  border-radius: 1.1em;
+}
+
+.chat .them {
+  margin-right: auto;
+  background-color: #e0e3ea;
+  color: #14161c;
+  border-bottom-left-radius: 0.3em;
+}
+
+.chat .me {
+  margin-left: auto;
+  background-color: #1d63c7;
+  color: #ffffff;
+  border-bottom-right-radius: 0.3em;
+}
+
+.chat .stamp {
+  text-align: center;
+  font-size: 0.8em;
+  color: #5b6170;
+}
