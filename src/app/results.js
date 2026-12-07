@@ -73,7 +73,7 @@ export function renderResults({ skin, sanitized, missing, root, verdict, goTo })
   });
 
   const section = (id, title, ...content) =>
-    h("fieldset", { id }, h("legend", {}, title), h("h3", { class: "landmark heading" }, title), ...content);
+    h("fieldset", { id }, h("legend", {}, title), h("h3", { class: "heading" }, title), ...content);
 
   root.replaceChildren(
     section("html", "What AO3 changes in your HTML",
