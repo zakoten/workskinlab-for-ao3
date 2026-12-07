@@ -44,7 +44,6 @@
 .work-details summary { cursor: pointer; }
 /* AO3 marks the current choice with a span; ours stay buttons. */
 #main .actions button.current { background: #ccc; color: #111; border-color: #fff; box-shadow: inset 1px 1px 3px #333; }
-#details-form { max-height: 60vh; overflow: auto; }
 #details-form dl { display: flow-root; margin-inline: 0; }
 #details-form h4 { clear: both; }
 #details-form textarea { min-height: 5em; }
@@ -126,4 +125,12 @@ body[data-mode="preview"] .stage { height: 85vh; }
   #verdict .error { border-color: #e07070; }
   #verdict h4.heading, #verdict a { color: #fff; }
   #main .actions button.current { background: #000; color: #fff; border-color: #fff; box-shadow: inset 1px 1px 3px #333; }
+}
+
+/* The drop-down list is painted by the browser: give it both colours, or it can
+   end up light on light (Reversi does not cover a focused select). */
+#main select, #main select:focus, #main option { background-color: #fff; color: #111; }
+
+@media (prefers-color-scheme: dark) {
+  #main select, #main select:focus, #main option { background-color: #333; color: #eee; }
 }
