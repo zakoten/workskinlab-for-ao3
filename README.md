@@ -2,6 +2,8 @@
 
 Test an AO3 work skin before you save it.
 
+**[Open Workskin Lab](https://workskinlab-for-ao3.pages.dev)**
+
 **Unofficial community tool. Not affiliated with, or endorsed by, the Archive of
 Our Own or the Organization for Transformative Works.**
 
@@ -27,7 +29,7 @@ Everything runs in your browser. There is no server, no tracking and no
 analytics, and your text never leaves your device. Images and embeds in your work
 are fetched from their own sites only if you tick "Load remote files". Your draft
 is kept in the browser; use Export to keep a copy. See
-[Privacy and terms](privacy.html).
+[Privacy and terms](https://workskinlab-for-ao3.pages.dev/privacy).
 
 ## Using it
 
