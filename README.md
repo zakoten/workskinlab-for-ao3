@@ -96,12 +96,15 @@ npm run oracle -- path/to/otwarchive path/to/css_parser/lib
    `test/ported-sources.json`.
 5. Run the Ruby oracle, or push and let GitHub Actions do it.
 
-## Known differences
+## Limits of this tool
 
-- AO3 gives up on a value that takes more than one second to check and rejects
-  it. This tool has no time limit.
-- The preview has no AO3 header, comments or buttons. Fonts depend on your device.
-- Embedded players are loaded but do not play: the preview runs no scripts.
+Where it can behave differently from AO3:
+
+- A very complex CSS value can pass here and still be rejected by AO3, which
+  allows one second to check each value. This tool does not apply that limit.
+- The preview shows the work only, without AO3's header, comments or buttons.
+  Fonts depend on your device.
+- Embedded players appear but do not play, because the preview runs no scripts.
 
 Found another one? Please open a "Validator mismatch with AO3" issue with your
 CSS and AO3's exact message.
