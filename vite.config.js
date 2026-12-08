@@ -6,8 +6,12 @@ const repository = process.env.GITHUB_REPOSITORY
   : "https://github.com/OWNER/workskin-lab";
 
 export default defineConfig({
-  // Relative URLs, so the site works under any GitHub Pages path.
+  // Relative URLs, so the site works under any path.
   base: "./",
   define: { __REPOSITORY__: JSON.stringify(repository) },
-  build: { target: "es2022", chunkSizeWarningLimit: 1200 },
+  build: {
+    target: "es2022",
+    chunkSizeWarningLimit: 1200,
+    rolldownOptions: { input: ["index.html", "privacy.html"] },
+  },
 });

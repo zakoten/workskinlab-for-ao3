@@ -20,6 +20,7 @@
           <li><label class="visually-hidden" for="preset">Load an example</label><select id="preset"><option value="">Load an example…</option></select></li>
           <li><button type="button" id="export">Export</button></li>
           <li><button type="button" id="import">Import</button></li>
+          <li><button type="button" id="clear">Clear saved draft</button></li>
           <li><a href="#guide">Guide</a></li>
         </ul>
         <input type="file" id="import-file" accept=".json,application/json" hidden>
@@ -35,7 +36,7 @@
         </ul>
 
         <div class="workspace" id="workspace">
-          <form class="skin verbose post editors" aria-label="Editors" onsubmit="return false">
+          <form class="skin verbose post editors" aria-label="Editors">
             <fieldset>
               <legend>CSS</legend>
               <details class="editor-box" id="box-css" open>
@@ -85,7 +86,7 @@
                 </select>
               </label>
               <label><input type="checkbox" id="hide-skin"> Hide Creator's Style</label>
-              <label title="Images and embeds in your work are fetched from their own sites"><input type="checkbox" id="remote"> Load remote files</label>
+              <label><input type="checkbox" id="remote"> Load remote files <small>(sends your IP address to those sites)</small></label>
             </p>
             <div class="stage" id="stage">
               <iframe id="frame" title="Preview of the work page" sandbox="allow-same-origin"></iframe>
@@ -103,7 +104,7 @@
 
         <div class="about">
           <p><strong>Unofficial community tool.</strong> Not affiliated with, or endorsed by, the Archive of Our Own or the Organization for Transformative Works.</p>
-          <p>Your text never leaves your device. No tracking.</p>
+          <p>Your text never leaves your device. No tracking. <a href="./privacy.html">Privacy and terms</a> · <a href="./THIRD-PARTY-NOTICES.txt">Third-party licences</a></p>
           <p>Rules and styles from otwarchive commit <a id="commit"></a> (<span id="commit-date"></span>), the <a href="https://github.com/otwcode/otwarchive">open source code of AO3</a>. Free software, GPL-2.0-or-later: <a id="repository">source code</a>.</p>
         </div>
       </div>

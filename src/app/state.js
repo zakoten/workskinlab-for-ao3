@@ -72,5 +72,8 @@ export function exportProject(state) {
 export async function importProject(file) {
   const parsed = JSON.parse(await file.text());
   if (typeof parsed?.css !== "string") throw new Error("This file is not a Workskin Lab project.");
-  return normalise(parsed);
+  const project = normalise(parsed);
+  // A file from someone else must not turn on requests to other sites.
+  project.view.remote = false;
+  return project;
 }

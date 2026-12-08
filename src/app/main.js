@@ -1,6 +1,4 @@
-import "../vendor-css/site.css";
-import "../styles/app.css";
-import reversiCss from "../vendor-css/reversi.css?raw";
+import "./theme.js";
 import { countWords, sanitizeField, validateWorkSkin } from "../lib/html-cleaner.js";
 import { data } from "../lib/ruby.js";
 import { createDetails, HTML_FIELDS, REQUIRED } from "./details.js";
@@ -15,12 +13,6 @@ import { exportProject, fromPreset, importProject, load, save } from "./state.js
 const REPOSITORY = __REPOSITORY__;
 
 const $ = (id) => document.getElementById(id);
-
-// A dark system theme gets AO3's own dark site skin.
-const dark = document.createElement("style");
-dark.media = "screen and (prefers-color-scheme: dark)";
-dark.textContent = reversiCss;
-document.head.append(dark);
 
 let state = load();
 
@@ -188,6 +180,13 @@ $("preset").addEventListener("change", (event) => {
     replace(fromPreset(preset, state.view));
   }
 });
+$("clear").addEventListener("click", () => {
+  if (confirm("Delete the draft saved in this browser and start again from the example? Export it first if you want to keep it.")) {
+    replace(fromPreset(PRESETS[1]));
+  }
+});
+// The editors form is only there for AO3's styles: it is never sent.
+document.querySelector("form.editors").addEventListener("submit", (event) => event.preventDefault());
 $("export").addEventListener("click", () => exportProject(state));
 $("import").addEventListener("click", () => $("import-file").click());
 $("import-file").addEventListener("change", async (event) => {
