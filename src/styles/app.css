@@ -41,7 +41,7 @@
 .editor .cm-scroller { font-family: Monaco, Consolas, "Courier New", monospace; }
 #main .editor ul, #main .editor li { margin: 0; }
 
-.work-details summary { cursor: pointer; }
+.editors summary { cursor: pointer; }
 /* AO3 marks the current choice with a span; ours stay buttons. */
 #main .actions button.current { background: #ccc; color: #111; border-color: #fff; box-shadow: inset 1px 1px 3px #333; }
 #details-form dl { display: flow-root; margin-inline: 0; }

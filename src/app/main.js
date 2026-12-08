@@ -94,7 +94,7 @@ function plain(value) {
 }
 
 function goTo(line) {
-  setView({ mode: state.view.mode === "preview" ? "side" : state.view.mode, editorsOpen: true });
+  setView({ mode: state.view.mode === "preview" ? "side" : state.view.mode, editorsOpen: true, cssOpen: true });
   editors.css.goTo(line);
 }
 
@@ -118,6 +118,8 @@ function setView(changes) {
   $("site-skin").value = view.siteSkin;
   $("remote").checked = view.remote;
   $("toggle-editors").textContent = view.editorsOpen ? "Hide editors" : "Show editors";
+  $("box-css").open = view.cssOpen;
+  $("box-content").open = view.contentOpen;
   preview.setWidth(view.width, view.customWidth);
   save(state);
 }
@@ -134,6 +136,13 @@ $("hide-skin").addEventListener("change", (e) => viewChange({ hideSkin: e.target
 $("site-skin").addEventListener("change", (e) => viewChange({ siteSkin: e.target.value }));
 $("remote").addEventListener("change", (e) => viewChange({ remote: e.target.checked }));
 $("toggle-editors").addEventListener("click", () => viewChange({ editorsOpen: !state.view.editorsOpen }));
+
+// Remember which editor boxes are folded.
+for (const id of ["css", "content"]) {
+  $(`box-${id}`).addEventListener("toggle", (e) => {
+    if (e.target.open !== state.view[`${id}Open`]) setView({ [`${id}Open`]: e.target.open });
+  });
+}
 
 // Draggable divider for the side-by-side view (also works with arrow keys).
 const divider = $("divider");

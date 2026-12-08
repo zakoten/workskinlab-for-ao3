@@ -12,6 +12,8 @@ const defaultView = () => ({
   remote: false,
   split: 50,
   editorsOpen: true,
+  cssOpen: true,
+  contentOpen: true,
 });
 
 export function fromPreset(preset, view = defaultView()) {
