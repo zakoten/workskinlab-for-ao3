@@ -6,6 +6,8 @@
   "license": "GPL-2.0-or-later",
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/third-party-notices.mjs",
+    "prebuild": "node scripts/third-party-notices.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "extract": "node scripts/extract-ao3-data.mjs",

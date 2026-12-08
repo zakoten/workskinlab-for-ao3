@@ -5,3 +5,4 @@ test-results/
 .playwright-cli/
 *.log
 test/ruby-oracle/Gemfile.lock
+public/THIRD-PARTY-NOTICES.txt
