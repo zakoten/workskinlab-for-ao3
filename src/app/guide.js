@@ -124,7 +124,7 @@ export function renderGuide(root, repository) {
         "Fonts depend on the device, so line breaks may differ.",
         "The rules come from the public source code; the live site may be newer or configured differently.",
       ]),
-      h("p", {}, "Found a mismatch? ", h("a", { href: `${repository}/${ISSUES_URL}` }, "Report it"), " with your CSS and the exact AO3 message."),
+      repository && h("p", {}, "Found a mismatch? ", h("a", { href: `${repository}/${ISSUES_URL}` }, "Report it"), " with your CSS and the exact AO3 message."),
       h("p", {}, "Source of the rules: ", h("a", { href: `${REPO}/tree/${data.source.commit}` }, "otwarchive at this commit"), "."),
     ]],
   ];

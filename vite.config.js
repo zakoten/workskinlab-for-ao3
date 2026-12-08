@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 
 const repository = process.env.GITHUB_REPOSITORY
   ? `https://github.com/${process.env.GITHUB_REPOSITORY}`
-  : "https://github.com/OWNER/workskin-lab";
+  : ""; // No repository yet: the page shows no link to it.
 
 export default defineConfig({
   // Relative URLs, so the site works under any path.

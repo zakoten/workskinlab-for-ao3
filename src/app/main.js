@@ -206,7 +206,8 @@ const commit = $("commit");
 commit.textContent = data.source.commit.slice(0, 10);
 commit.href = `${data.source.repository}/commit/${data.source.commit}`;
 $("commit-date").textContent = data.source.date;
-$("repository").href = REPOSITORY;
+if (REPOSITORY) $("repository").href = REPOSITORY;
+else $("repository").textContent = "source code not published yet";
 renderGuide($("guide-body"), REPOSITORY);
 
 details.set(state.meta);
