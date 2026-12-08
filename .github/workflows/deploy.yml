@@ -27,8 +27,18 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      # Skipped without the secrets, so forks do not fail.
-      - if: env.CLOUDFLARE_API_TOKEN != ''
+      # Both steps are skipped without the secrets, so forks do not fail.
+      # The first one fails once the project exists, which is expected.
+      - name: Create the Pages project if it is missing
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create ${{ vars.CLOUDFLARE_PROJECT || 'workskinlab-for-ao3' }} --production-branch=main
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
